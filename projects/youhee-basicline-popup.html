@@ -1,1 +1,65 @@
 
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="icon" href="../favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="../project.css">
+
+  <title>YOUHEE — Basic Line Pop-up Design — OHV AGENCY</title>
+
+  <style>
+    .media {
+      display: block;
+      width: 100%;
+      height: auto;
+      margin: 0 0 24px;
+    }
+
+    @media (max-width: 650px) {
+      .media {
+        margin-bottom: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<main>
+
+  <h1 class="project-heading">
+    <span class="project-heading-category">POP-UP DESIGN</span>
+    <span class="project-heading-title">YOUHEE — Basic Line Pop-up Design</span>
+  </h1>
+
+  <p class="description">
+    Visual contents and graphic design for YOUHEE's Basic Line pop-up store.
+    <br><br>
+    유희의 Basic Line 팝업스토어를 위한 비주얼 콘텐츠 및 그래픽 디자인 작업입니다.
+  </p>
+
+  <div id="portfolio"></div>
+
+</main>
+
+<script>
+  const folder = 'https://raw.githubusercontent.com/ohvagency/ohv.agency/main/images%20/projects%20/visual%20/visual07_youhee_basicline_popup/';
+
+  const portfolio = document.getElementById('portfolio');
+
+  for (let i = 1; i <= 8; i++) {
+    const img = document.createElement('img');
+
+    img.className = 'media';
+    img.src = folder + '_' + i + '.jpg';
+    img.alt = 'YOUHEE Basic Line Pop-up Design ' + i;
+
+    portfolio.appendChild(img);
+  }
+</script>
+
+</body>
+</html>
