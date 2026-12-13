@@ -4,56 +4,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/png" href="../favicon.png">
+
+  <link rel="icon" href="../favicon.png">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="../project.css">
 
   <title>YOUHEE — Your wishlist Pop-up Design — OHV AGENCY</title>
 
   <style>
-    * { box-sizing: border-box; }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: #fff;
-      color: #000;
-      font-family: 'Pretendard', sans-serif;
-      -webkit-font-smoothing: antialiased;
-      color-scheme: light;
-    }
-
-    main {
-      width: 100%;
-      margin: 0;
-      padding: 0;
-    }
-
-    .category {
-      font-size: 14px;
-      font-weight: 700;
-      letter-spacing: -0.065em;
-      margin: 0 0 10px;
-    }
-
-    h1 {
-      font-size: 19px;
-      font-weight: 400;
-      letter-spacing: -0.035em;
-      margin: 0 0 24px;
-    }
-
-    .description {
-      font-size: 13px;
-      line-height: 1.8;
-      word-break: keep-all;
-      margin: 0 0 45px;
-    }
-
     .media {
       display: block;
       width: 100%;
       height: auto;
-      margin-bottom: 24px;
+      margin: 0 0 24px;
     }
 
     .slider {
@@ -73,10 +36,6 @@
     .slide {
       flex: 0 0 100%;
       min-width: 0;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      align-items: start;
     }
 
     .slide img {
@@ -92,17 +51,16 @@
       margin-top: 16px;
     }
 
-    button {
+    .slider-arrow {
       border: none;
       padding: 5px 0;
       background: transparent;
-      color: #000;
       font-size: 20px;
-      cursor: pointer;
       font-family: inherit;
+      cursor: pointer;
     }
 
-    button:disabled {
+    .slider-arrow:disabled {
       opacity: 0.25;
       cursor: default;
     }
@@ -113,10 +71,9 @@
     }
 
     @media (max-width: 650px) {
-      .category { font-size: 12px; }
-      h1 { font-size: 17px; }
-      .description { font-size: 12px; }
-      .media { margin-bottom: 16px; }
+      .media {
+        margin-bottom: 16px;
+      }
     }
   </style>
 </head>
@@ -124,11 +81,14 @@
 <body>
 <main>
 
-  <p class="category">POP-UP DESIGN</p>
-
-  <h1>YOUHEE — Your wishlist Pop-up Design</h1>
+  <h1 class="project-heading">
+    <span class="project-heading-category">POP-UP DESIGN</span>
+    <span class="project-heading-title">YOUHEE — Your wishlist Pop-up Design</span>
+  </h1>
 
   <p class="description">
+    Visual contents and graphic design for YOUHEE's Your wishlist pop-up store.
+    <br><br>
     유희의 Your wishlist 팝업스토어를 위한 비주얼 콘텐츠 및 그래픽 디자인 작업입니다.
   </p>
 
@@ -137,33 +97,39 @@
 </main>
 
 <script>
-  const folder =
-    '../images%20/projects%20/visual%20/visual06_youhee_yourwishlist_popup/';
+  const folder = 'https://raw.githubusercontent.com/ohvagency/ohv.agency/main/images%20/projects%20/visual%20/visual06_youhee_yourwishlist_popup/';
 
   const portfolio = document.getElementById('portfolio');
 
   function addImage(filename) {
     const img = document.createElement('img');
     img.className = 'media';
-    img.src = folder + filename;
+    img.src = folder + encodeURIComponent(filename);
     img.alt = 'YOUHEE Your wishlist Pop-up Design';
-    img.loading = 'lazy';
     portfolio.appendChild(img);
   }
 
+  /* 01. IMAGE */
+
   addImage('_1.jpg');
 
+  /* 02. VIDEO */
+
   const video = document.createElement('video');
+
   video.className = 'media';
-  video.src = folder + '_2.mp4';
   video.autoplay = true;
   video.muted = true;
   video.defaultMuted = true;
   video.loop = true;
   video.playsInline = true;
   video.controls = true;
-  video.preload = 'auto';
+  video.preload = 'metadata';
+  video.src = folder + '_2.mp4';
+
   portfolio.appendChild(video);
+
+  /* 03–06. SLIDER */
 
   const slider = document.createElement('div');
   slider.className = 'slider';
@@ -172,10 +138,17 @@
     <div class="slider-window">
       <div class="slider-track"></div>
     </div>
+
     <div class="slider-controls">
-      <button class="prev" aria-label="Previous slide">←</button>
-      <span class="slider-page">01 / 02</span>
-      <button class="next" aria-label="Next slide">→</button>
+      <button class="slider-arrow prev"
+              type="button"
+              aria-label="Previous slide">←</button>
+
+      <span class="slider-page"></span>
+
+      <button class="slider-arrow next"
+              type="button"
+              aria-label="Next slide">→</button>
     </div>
   `;
 
@@ -195,23 +168,20 @@
 
   let current = 0;
 
-  for (let i = 0; i < files.length; i += 2) {
+  files.forEach(filename => {
     const slide = document.createElement('div');
     slide.className = 'slide';
 
-    files.slice(i, i + 2).forEach(filename => {
-      const img = document.createElement('img');
-      img.src = folder + filename;
-      img.alt = 'YOUHEE Product List';
-      img.loading = 'lazy';
-      slide.appendChild(img);
-    });
+    const img = document.createElement('img');
+    img.src = folder + encodeURIComponent(filename);
+    img.alt = 'YOUHEE Product List';
 
+    slide.appendChild(img);
     track.appendChild(slide);
-  }
+  });
 
   function update() {
-    const total = track.children.length;
+    const total = files.length;
 
     current = Math.max(0, Math.min(current, total - 1));
 
@@ -239,10 +209,12 @@
 
   update();
 
+  /* 07–16. IMAGES */
+
   for (let i = 7; i <= 16; i++) {
     addImage('_' + i + '.jpg');
   }
-</script>
 
+</script>
 </body>
 </html>
