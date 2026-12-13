@@ -177,11 +177,26 @@ const projects = [
     link: "projects/youhee-25ss-graphics.html"
   },
 
+ 
   {
     id: "youhee-09",
     category: "Graphic Design",
     title: "YOUHEE — 25FW Apparel Graphics",
     link: "projects/youhee-25fw-stripe-graphics.html"
+  },
+
+  {
+    id: "youhee-10",
+    category: "Graphic Design",
+    title: "YOUHEE — 25WINTER Seasonal Graphics",
+    link: "projects/youhee-25winter-graphics.html"
+  },
+
+  {
+    id: "youhee-11",
+    category: "Graphic Design",
+    title: "YOUHEE — 26SS Seasonal Graphics",
+    link: "projects/youhee-26ss-graphics.html"
   }
 
 ];
