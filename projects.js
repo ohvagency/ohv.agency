@@ -1,3 +1,4 @@
+
 /* ========================================
    OHV — SELECTED EXPERIENCE
    PROJECT LIST
@@ -18,6 +19,23 @@
 */
 
 const projects = [
+
+  /* POP-UP DESIGN — GIO */
+
+  {
+    id: "youhee-popup-design-01",
+    category: "Pop-up & Exhibition",
+    title: "YOUHEE — Your wishlist Pop-up Design",
+    link: "projects/youhee-yourwishlist-popup.html"
+  },
+
+  {
+    id: "youhee-popup-design-02",
+    category: "Pop-up & Exhibition",
+    title: "YOUHEE — Basic Line Pop-up Design",
+    link: "projects/youhee-basicline-popup.html"
+  },
+
 
   /* MARKETING — SUNNY */
 
@@ -149,7 +167,8 @@ const projects = [
     title: "YOUHEE — 25SS Seasonal Graphics",
     link: "projects/youhee-25ss-graphics.html"
   },
-     {
+
+  {
     id: "youhee-09",
     category: "Graphic Design",
     title: "YOUHEE — 25FW Apparel Graphics",
