@@ -1,0 +1,423 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="icon" href="../favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="../project.css">
+
+  <title>YOUHEE — Lookbook Retouching — OHV AGENCY</title>
+
+  <style>
+    .season-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      margin-bottom: 45px;
+    }
+
+    .season-button {
+      padding: 0 0 5px;
+      border: 0;
+      border-bottom: 1px solid transparent;
+      background: transparent;
+      font-family: inherit;
+      font-size: 13px;
+      opacity: 0.5;
+      cursor: pointer;
+    }
+
+    .season-button.active {
+      opacity: 1;
+      border-bottom-color: #252525;
+    }
+
+    .season-panel[hidden] {
+      display: none;
+    }
+
+    .slider-window {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .slider-track {
+      display: flex;
+      align-items: flex-start;
+      transition: transform 0.35s ease;
+    }
+
+    .slide {
+      flex: 0 0 100%;
+      min-width: 0;
+    }
+
+    .slide img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .slider-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    .slider-arrow {
+      border: none;
+      padding: 5px 0;
+      background: transparent;
+      font-family: inherit;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .slider-arrow:disabled {
+      opacity: 0.25;
+      cursor: default;
+    }
+
+    .slider-page {
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .description {
+      white-space: pre-line;
+    }
+
+    @media (max-width: 650px) {
+      .season-nav {
+        margin-bottom: 35px;
+      }
+
+      .season-button {
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+<main>
+
+  <h1 class="project-heading">
+    <span class="project-heading-category">LOOKBOOK RETOUCHING</span>
+    <span class="project-heading-title">YOUHEE — Lookbook Retouching</span>
+  </h1>
+
+  <p class="description">Seasonal lookbook retouching for YOUHEE, focusing on body retouching, image clean-up, and compositional editing, including image positioning and framing.
+
+유희의 시즌별 룩북 이미지 리터칭 작업입니다. 모델의 신체 보정과 이미지 클린업을 중심으로 진행했으며, 필요한 경우 이미지 배치 및 구도 편집을 함께 담당했습니다.</p>
+
+  <nav class="season-nav" id="season-nav"
+       aria-label="Season selection"></nav>
+
+  <div id="season-panels"></div>
+
+</main>
+
+<script>
+
+  /* =====================================
+     01. 이미지 상위 폴더
+  ===================================== */
+
+  const baseFolder =
+    '../images%20/projects%20/visual%20/visual08_youhee_lookbook_retouching/';
+
+
+  /* =====================================
+     02. 시즌별 이미지 파일
+     파일 순서 및 확장자 개별 지정
+  ===================================== */
+
+  const seasons = [
+
+    {
+      name: '24SS',
+      label: '24 SS',
+      files: [
+        '1.jpg',
+        '2.jpg',
+        '3.jpg',
+        '4.jpg',
+        '5.jpg',
+        '6.jpg'
+      ]
+    },
+
+    {
+      name: '24HS',
+      label: '24 HS',
+      files: [
+        '1.jpg',
+        '2.jpg',
+        '3.jpg',
+        '4.jpg',
+        '5.jpg',
+        '6.jpg'
+      ]
+    },
+
+    {
+      name: '24FW',
+      label: '24 FW',
+      files: [
+        '1.jpg',
+        '2.jpg',
+        '3.jpg',
+        '4.jpg',
+        '5.jpg',
+        '6.jpg',
+        '7.jpg',
+        '8.jpg'
+      ]
+    },
+
+    {
+      name: '24WINTER',
+      label: '24 WINTER',
+      files: [
+        '1.jpg',
+        '2.jpg',
+        '3.jpg',
+        '4.jpg',
+        '5.jpg',
+        '6.jpg',
+        '7.jpg',
+        '8.jpg',
+        '9.jpg'
+      ]
+    },
+
+    {
+      name: '25FW',
+      label: '25 FW',
+      files: [
+        '1.jpg',
+        '2.jpg',
+        '3.jpg',
+        '4.jpg',
+        '5.jpg',
+        '6.jpg'
+      ]
+    },
+
+    {
+      name: '26SM',
+      label: '26 SM',
+      files: [
+        '1.jpg',
+        '2.webp',
+        '3.webp',
+        '4.webp',
+        '5.webp',
+        '6.webp',
+        '7.webp',
+        '8.webp',
+        '9.webp',
+        '10.webp',
+        '11.webp',
+        '12.webp',
+        '13.webp',
+        '14.webp',
+        '15.webp'
+      ]
+    }
+
+  ];
+
+
+  /* =====================================
+     03. 시즌 탭 및 슬라이더 생성
+  ===================================== */
+
+  const nav = document.getElementById('season-nav');
+  const panels = document.getElementById('season-panels');
+
+  seasons.forEach((season, seasonIndex) => {
+
+    const button = document.createElement('button');
+
+    button.type = 'button';
+    button.className = 'season-button';
+    button.textContent = season.label;
+    button.dataset.season = season.name;
+
+    if (seasonIndex === 0) {
+      button.classList.add('active');
+    }
+
+    button.setAttribute(
+      'aria-pressed',
+      String(seasonIndex === 0)
+    );
+
+    nav.appendChild(button);
+
+
+    const panel = document.createElement('section');
+
+    panel.className = 'season-panel';
+    panel.dataset.panel = season.name;
+    panel.hidden = seasonIndex !== 0;
+
+    panel.innerHTML = `
+      <div class="slider-window">
+        <div class="slider-track"></div>
+      </div>
+
+      <div class="slider-controls">
+        <button class="slider-arrow prev"
+                type="button"
+                aria-label="Previous slide">←</button>
+
+        <span class="slider-page"></span>
+
+        <button class="slider-arrow next"
+                type="button"
+                aria-label="Next slide">→</button>
+      </div>
+    `;
+
+    panels.appendChild(panel);
+
+
+    const sliderWindow = panel.querySelector('.slider-window');
+    const track = panel.querySelector('.slider-track');
+    const prev = panel.querySelector('.prev');
+    const next = panel.querySelector('.next');
+    const page = panel.querySelector('.slider-page');
+
+    let current = 0;
+
+    season.files.forEach((filename, index) => {
+
+      const slide = document.createElement('div');
+      slide.className = 'slide';
+
+      const img = document.createElement('img');
+
+      img.src =
+        baseFolder +
+        season.name +
+        '/' +
+        encodeURIComponent(filename);
+
+      img.alt =
+        'YOUHEE ' +
+        season.label +
+        ' Lookbook Retouching ' +
+        (index + 1);
+
+      img.loading = 'lazy';
+
+      img.addEventListener('load', () => {
+        updateHeight();
+      });
+
+      slide.appendChild(img);
+      track.appendChild(slide);
+
+    });
+
+
+    function updateHeight() {
+
+      if (panel.hidden) return;
+
+      const activeSlide = track.children[current];
+
+      if (!activeSlide) return;
+
+      const height =
+        activeSlide.getBoundingClientRect().height;
+
+      if (height > 0) {
+        sliderWindow.style.height = height + 'px';
+      }
+
+    }
+
+
+    function update() {
+
+      const total = season.files.length;
+
+      current = Math.max(
+        0,
+        Math.min(current, total - 1)
+      );
+
+      track.style.transform =
+        `translateX(-${current * 100}%)`;
+
+      page.textContent =
+        String(current + 1).padStart(2, '0') +
+        ' / ' +
+        String(total).padStart(2, '0');
+
+      prev.disabled = current === 0;
+      next.disabled = current === total - 1;
+
+      updateHeight();
+
+    }
+
+
+    prev.addEventListener('click', () => {
+      current--;
+      update();
+    });
+
+    next.addEventListener('click', () => {
+      current++;
+      update();
+    });
+
+
+    button.addEventListener('click', () => {
+
+      nav.querySelectorAll('.season-button')
+        .forEach(item => {
+
+          const active = item === button;
+
+          item.classList.toggle('active', active);
+
+          item.setAttribute(
+            'aria-pressed',
+            String(active)
+          );
+
+        });
+
+      panels.querySelectorAll('.season-panel')
+        .forEach(item => {
+
+          item.hidden =
+            item.dataset.panel !== season.name;
+
+        });
+
+      requestAnimationFrame(update);
+
+    });
+
+    window.addEventListener('resize', updateHeight);
+
+    update();
+
+  });
+
+</script>
+
+</body>
+</html>
