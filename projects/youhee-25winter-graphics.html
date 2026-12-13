@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="icon" href="../favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="../project.css">
+
+  <title>YOUHEE — 25WINTER Seasonal Graphics — OHV AGENCY</title>
+
+  <style>
+    .description {
+      white-space: pre-line;
+    }
+
+    .project-images {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .project-images img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+<main>
+
+  <h1 class="project-heading">
+    <span class="project-heading-category">GRAPHIC DESIGN</span>
+    <span class="project-heading-title">YOUHEE — 25WINTER Seasonal Graphics</span>
+  </h1>
+
+  <p class="description">Seasonal graphic design for YOUHEE's 25WINTER collection, developing graphics applied to apparel in line with the seasonal concept.
+
+유희의 25WINTER 시즌 그래픽 디자인 프로젝트입니다. 시즌 콘셉트에 맞춰 의류에 적용되는 그래픽을 개발했습니다.</p>
+
+  <div class="project-images" id="project-images"></div>
+
+</main>
+
+<script>
+  const folder =
+    '../images%20/projects%20/visual%20/youhee-25winter-graphics/';
+
+  const files = [
+    '1.webp',
+    '2.webp',
+    '3.webp',
+    '4.webp',
+    '5.webp',
+    '6.webp',
+    '7.webp',
+    '8.webp'
+  ];
+
+  const container = document.getElementById('project-images');
+
+  files.forEach((filename, index) => {
+    const img = document.createElement('img');
+
+    img.src = folder + filename;
+    img.alt = 'YOUHEE 25WINTER Seasonal Graphics ' + (index + 1);
+    img.loading = 'lazy';
+
+    container.appendChild(img);
+  });
+</script>
+
+</body>
+</html>
