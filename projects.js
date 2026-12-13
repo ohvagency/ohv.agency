@@ -20,6 +20,15 @@
 
 const projects = [
 
+  /* LOOKBOOK RETOUCHING — GIO */
+
+  {
+    id: "youhee-lookbook-retouching",
+    category: "Lookbook Retouching",
+    title: "YOUHEE — Lookbook Retouching",
+    link: "projects/youhee-lookbook-retouching.html"
+  },
+
   /* POP-UP DESIGN — GIO */
 
   {
