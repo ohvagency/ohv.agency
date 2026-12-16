@@ -1,0 +1,325 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+
+  <title>YOUHEE — Winter Seasonal Contents — OHV AGENCY</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #FFFFFF;
+      color: #000000;
+      font-family: 'Pretendard', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      color-scheme: light;
+    }
+
+    button { font-family: inherit; }
+
+    main {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    .project-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 8px;
+      margin: 0 0 20px;
+      line-height: 1.4;
+    }
+
+    .project-heading-category {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.065em;
+    }
+
+    .project-heading-title {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    .description {
+      max-width: 760px;
+      margin: 0 0 45px;
+      font-size: 13px;
+      line-height: 1.8;
+      white-space: pre-line;
+      word-break: keep-all;
+    }
+
+    .content-section {
+      margin-bottom: 65px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 15px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .section-count {
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .slider-window {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .slider-track {
+      display: flex;
+      transition: transform 0.35s ease;
+    }
+
+    .slide {
+      flex: 0 0 100%;
+      min-width: 0;
+      display: grid;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .slide.cols-1 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .slide.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .slide.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .slide img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .slider-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    .slider-arrow {
+      border: none;
+      padding: 5px 0;
+      background: transparent;
+      color: #939393;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .slider-arrow:disabled {
+      opacity: 0.25;
+      cursor: default;
+    }
+
+    .slider-page {
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (max-width: 650px) {
+      .project-heading-category {
+        font-size: 12px;
+      }
+
+      .project-heading-title {
+        font-size: 17px;
+      }
+
+      .description {
+        font-size: 12px;
+        margin-bottom: 35px;
+      }
+
+      .section-title {
+        font-size: 13px;
+      }
+
+      .content-section {
+        margin-bottom: 45px;
+      }
+
+      .slide.cols-2,
+      .slide.cols-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+<main>
+
+  <h1 class="project-heading">
+    <span class="project-heading-category">CONTENT DESIGN</span>
+    <span class="project-heading-title">YOUHEE — Winter Seasonal Contents</span>
+  </h1>
+
+  <p class="description">A collection of visual content created for YOUHEE, including e-commerce visuals, social media graphics, and digital advertising.
+
+유희의 이커머스, 소셜 미디어, 디지털 광고 콘텐츠를 아우르는 비주얼 디자인 작업입니다.</p>
+
+  <section class="content-section">
+
+    <div class="section-header">
+      <h2 class="section-title">01. Winter Seasonal Contents</h2>
+      <span class="section-count">08 IMAGES</span>
+    </div>
+
+    <div class="portfolio-slider"
+         data-folder="../images%20/projects%20/visual%20/visual05_youhee_contents/winter/"
+         data-files="winter0.jpg,winter1.jpg,winter2.jpg,winter3.jpg,winter4.jpg,winter5.jpg,winter6.jpg,winter7.jpg"
+         data-columns="3"></div>
+
+  </section>
+
+</main>
+
+<script>
+
+  document.querySelectorAll('.portfolio-slider').forEach(slider => {
+
+    const folder = slider.dataset.folder;
+
+    const files = slider.dataset.files
+      .split(',')
+      .map(s => s.trim());
+
+    const desktopColumns = Number(slider.dataset.columns);
+
+    slider.innerHTML = `
+      <div class="slider-window">
+        <div class="slider-track"></div>
+      </div>
+
+      <div class="slider-controls">
+        <button class="slider-arrow prev"
+                type="button"
+                aria-label="Previous slide">←</button>
+
+        <span class="slider-page"></span>
+
+        <button class="slider-arrow next"
+                type="button"
+                aria-label="Next slide">→</button>
+      </div>
+    `;
+
+    const track = slider.querySelector('.slider-track');
+    const prev = slider.querySelector('.prev');
+    const next = slider.querySelector('.next');
+    const page = slider.querySelector('.slider-page');
+
+    let current = 0;
+    let perPage = 0;
+
+    function buildSlides() {
+
+      const newPerPage =
+        window.innerWidth <= 650 ? 1 : desktopColumns;
+
+      if (newPerPage === perPage) return;
+
+      const firstImageIndex =
+        current * (perPage || newPerPage);
+
+      perPage = newPerPage;
+      current = Math.floor(firstImageIndex / perPage);
+
+      track.innerHTML = '';
+
+      for (let start = 0; start < files.length; start += perPage) {
+
+        const slide = document.createElement('div');
+
+        slide.className = 'slide cols-' + perPage;
+
+        files.slice(start, start + perPage).forEach((filename, index) => {
+
+          const img = document.createElement('img');
+
+          img.src = folder + encodeURIComponent(filename);
+          img.alt = 'YOUHEE Winter Content ' + (start + index + 1);
+          img.loading = 'lazy';
+
+          slide.appendChild(img);
+
+        });
+
+        track.appendChild(slide);
+
+      }
+
+      update();
+
+    }
+
+    function update() {
+
+      const total = track.children.length;
+
+      current = Math.max(0, Math.min(current, total - 1));
+
+      track.style.transform =
+        `translateX(-${current * 100}%)`;
+
+      page.textContent =
+        String(current + 1).padStart(2, '0') +
+        ' / ' +
+        String(total).padStart(2, '0');
+
+      prev.disabled = current === 0;
+      next.disabled = current === total - 1;
+
+    }
+
+    prev.addEventListener('click', () => {
+      current--;
+      update();
+    });
+
+    next.addEventListener('click', () => {
+      current++;
+      update();
+    });
+
+    window.addEventListener('resize', buildSlides);
+
+    buildSlides();
+
+  });
+
+</script>
+
+</body>
+</html>
