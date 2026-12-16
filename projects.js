@@ -45,7 +45,6 @@ const projects = [
     link: "projects/youhee-basicline-popup.html"
   },
 
-
   /* MARKETING — SUNNY */
 
   {
@@ -118,7 +117,6 @@ const projects = [
     link: "projects/gifting.html"
   },
 
-
   /* VISUAL — GIO */
 
   {
@@ -149,12 +147,30 @@ const projects = [
     link: "projects/riize-sunrise-bite.html"
   },
 
+  /* CONTENTS — GIO */
+
   {
     id: "youhee-05",
     category: "Contents",
-    title: "YOUHEE — Seasonal Contents",
+    title: "YOUHEE — 2024 Contents",
     link: "projects/youhee-seasonal-contents.html"
   },
+
+  {
+    id: "youhee-2025-contents",
+    category: "Contents",
+    title: "YOUHEE — 2025 Contents",
+    link: "projects/youhee-2025-contents.html"
+  },
+
+  {
+    id: "youhee-winter-contents",
+    category: "Contents",
+    title: "YOUHEE — Winter Seasonal Contents",
+    link: "projects/youhee-winter-contents.html"
+  },
+
+  /* GRAPHIC DESIGN — GIO */
 
   {
     id: "youhee-06",
@@ -177,7 +193,6 @@ const projects = [
     link: "projects/youhee-25ss-graphics.html"
   },
 
- 
   {
     id: "youhee-09",
     category: "Graphic Design",
