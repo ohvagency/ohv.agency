@@ -393,14 +393,6 @@ document.querySelectorAll('.portfolio-slider').forEach(slider => {
 
   const desktopColumns = Number(slider.dataset.columns);
 
-  document.querySelectorAll('.portfolio-slider').forEach(slider => {
-
-    const files = slider.dataset.files
-      .split(',')
-      .map(s => s.trim());
-
-    const desktopColumns = Number(slider.dataset.columns);
-
     slider.innerHTML = `
       <div class="slider-window">
         <div class="slider-track"></div>
