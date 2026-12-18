@@ -122,6 +122,15 @@ const projects = [
     link: "projects/riize-sunrise-bite.html"
   },
 
+   {
+  id: "colde_christmas_graphic",
+  title: "Colde — ICEBREAK CLUB",
+  category: "graphic",
+  year: "2026",
+  thumbnail: "images%20/projects%20/graphic%20/colde_christmas_graphic/1.jpg",
+  link: "projects/colde_christmas_graphic.html"
+},
+
   {
     id: "khakii-stills",
     category: "Graphic Design",
@@ -203,6 +212,7 @@ const projects = [
     title: "YOUHEE — 26SS Seasonal Graphics",
     link: "projects/youhee-26ss-graphics.html"
   },
+   
     /* LOOKBOOK RETOUCHING — GIO */
 
   {
