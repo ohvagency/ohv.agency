@@ -1,0 +1,619 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="icon" type="image/png" href="../favicon.png">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+
+<title>YOUHEE — 2024 Contents — OHV AGENCY</title>
+  
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #FFFFFF;
+color: #000000;
+      font-family: 'Pretendard', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      color-scheme: light;
+    }
+
+    button { font-family: inherit; }
+
+    main { width: 100%; margin: 0; padding: 0; }
+
+    .project-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 4px 8px;
+      margin: 0 0 20px;
+      line-height: 1.4;
+    }
+
+    .project-heading-category {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.065em;
+    }
+
+    .project-heading-title {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+    .description {
+      max-width: 760px;
+      margin: 0 0 45px;
+      font-size: 13px;
+      line-height: 1.8;
+      white-space: pre-line;
+      word-break: keep-all;
+    }
+
+    /* 시즌 선택 */
+    .season-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      margin-bottom: 45px;
+    }
+
+    .season-button {
+      padding: 0 0 5px;
+      border: 0;
+      border-bottom: 1px solid transparent;
+      background: transparent;
+      color: #939393;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .season-button.active {
+      color: #252525;
+      border-bottom-color: #252525;
+    }
+
+    .season-panel[hidden] { display: none; }
+
+    /* 콘텐츠 그룹 */
+    .content-section { margin-bottom: 65px; }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 15px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .section-count {
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    /* 슬라이드 */
+    .slider-window {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .slider-track {
+      display: flex;
+      transition: transform 0.35s ease;
+    }
+
+    .slide {
+      flex: 0 0 100%;
+      min-width: 0;
+      display: grid;
+      gap: 10px;
+      align-items: start;
+    }
+
+    .slide.cols-1 {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .slide.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .slide.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .slide img,
+    .slide video {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .slider-controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+    }
+
+    .slider-arrow {
+      border: none;
+      padding: 5px 0;
+      background: transparent;
+      color: #939393;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .slider-arrow:disabled {
+      opacity: 0.25;
+      cursor: default;
+    }
+
+    .slider-page {
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 단독 영상 */
+    .standalone-video {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* AD 피드 / 스토리 구분 */
+    .subsection-title {
+      margin: 0 0 15px;
+      font-size: 12px;
+      font-weight: 400;
+    }
+
+    .ad-subsection + .ad-subsection {
+      margin-top: 35px;
+    }
+
+    @media (max-width: 650px) {
+      .project-heading-category { font-size: 12px; }
+      .project-heading-title { font-size: 17px; }
+
+      .description {
+        font-size: 12px;
+        margin-bottom: 35px;
+      }
+
+      .season-nav { margin-bottom: 35px; }
+      .season-button { font-size: 12px; }
+      .section-title { font-size: 13px; }
+      .content-section { margin-bottom: 45px; }
+
+      .slide.cols-2,
+      .slide.cols-3 {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+  </style>
+</head>
+
+<body>
+<main>
+
+<h1 class="project-heading">
+  <span class="project-heading-category">CONTENT DESIGN</span>
+  <span class="project-heading-title">YOUHEE — 2024 Contents</span>
+</h1>
+
+<p class="description">A collection of visual content created for YOUHEE, including e-commerce visuals, social media graphics, and digital advertising.
+
+유희의 이커머스, 소셜 미디어, 디지털 광고 콘텐츠를 아우르는 비주얼 디자인 작업입니다.</p>
+
+  <nav class="season-nav" aria-label="Season selection">
+    <button class="season-button active" type="button" data-season="24HS">24 HS</button>
+    <button class="season-button" type="button" data-season="24FW">24 FW</button>
+  </nav>
+
+  <div class="season-panel" data-panel="24HS">
+
+    <!-- 01. E-COMMERCE -->
+    <section class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">01. E-commerce</h2>
+        <span class="section-count">18 IMAGES</span>
+      </div>
+
+      <div class="portfolio-slider"
+           data-folder="../images%20/projects%20/visual%20/visual05_youhee_contents/24HS/01_24HS_ECOMMERCE/"
+           data-files="1.jpg,2.jpg,3.jpg,4.jpg,5.jpg,6.jpg,7.jpg,8.jpg,9.jpg,10.jpg,11.jpg,12.jpg,13.jpg,14.jpg,15.jpg,16.jpg,17.jpg,18.jpg"
+           data-columns="3"></div>
+    </section>
+
+    <!-- 02. SOCIAL 01 -->
+    <section class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">02. Social — 01</h2>
+        <span class="section-count">7 IMAGES</span>
+      </div>
+
+      <div class="portfolio-slider"
+           data-folder="../images%20/projects%20/visual%20/visual05_youhee_contents/24HS/02_24HS_SOCIAL_01/"
+           data-files="1.jpg,2.jpg,3.jpg,3-1.jpg,4.jpg,5.jpg,6.jpg"
+           data-columns="3"></div>
+    </section>
+
+    <!-- 03. SOCIAL 02 -->
+    <section class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">03. Social — 02</h2>
+        <span class="section-count">6 IMAGES</span>
+      </div>
+
+      <div class="portfolio-slider"
+           data-folder="../images%20/projects%20/visual%20/visual05_youhee_contents/24HS/02_24HS_SOCIAL_02/"
+           data-files="1.jpg,2.jpg,3.jpg,4.jpg,5.jpg,6.jpg"
+           data-columns="2"></div>
+    </section>
+
+    <!-- 04. SOCIAL 03 VIDEO -->
+    <section class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">04. Social — Motion</h2>
+        <span class="section-count">01 VIDEO</span>
+      </div>
+
+      <video class="standalone-video"
+             autoplay muted loop playsinline
+             preload="metadata">
+        <source src="../images%20/projects%20/visual%20/visual05_youhee_contents/24HS/02_24HS_SOCIAL_03.mp4"
+                type="video/mp4">
+      </video>
+    </section>
+
+    <!-- 05. SOCIAL 04 -->
+    <section class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">05. Social — 04</h2>
+        <span class="section-count">7 IMAGES</span>
+      </div>
+
+      <div class="portfolio-slider"
+           data-folder="../images%20/projects%20/visual%20/visual05_youhee_contents/24HS/02_24HS_SOCIAL_04/"
+           data-files="1.jpg,2.jpeg,3.jpg,4.jpg,5.jpg,6.jpeg,7.jpeg"
+           data-columns="1"></div>
+    </section>
+
+    <!-- 06. SOCIAL 05 -->
+    <section class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">06. Social — 05</h2>
+        <span class="section-count">2 IMAGES</span>
+      </div>
+
+      <div class="portfolio-slider"
+           data-folder="../images%20/projects%20/visual%20/visual05_youhee_contents/24HS/02_24HS_SOCIAL_05/"
+           data-files="1.jpg,2.jpg"
+           data-columns="2"></div>
+    </section>
+
+    <!-- 07. AD 01 -->
+    <section class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">07. Digital Advertising — 01</h2>
+        <span class="section-count">10 IMAGES</span>
+      </div>
+
+      <div class="ad-subsection">
+        <h3 class="subsection-title">FEED / 01–05</h3>
+        <div class="portfolio-slider"
+             data-folder="../images%20/projects%20/visual%20/visual05_youhee_contents/24HS/03_24HS_AD_01/"
+             data-files="feed1.jpg,feed2.jpg,feed3.jpg,feed4.jpg,feed5.jpg"
+             data-columns="3"></div>
+      </div>
+
+      <div class="ad-subsection">
+        <h3 class="subsection-title">STORY / 01–05</h3>
+        <div class="portfolio-slider"
+             data-folder="../images%20/projects%20/visual%20/visual05_youhee_contents/24HS/03_24HS_AD_01/"
+             data-files="story1.jpg,story2.jpg,story3.jpg,story4.jpg,story5.jpg"
+             data-columns="3"></div>
+      </div>
+    </section>
+
+    <!-- 08. AD 02 -->
+    <section class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">08. Digital Advertising — 02</h2>
+        <span class="section-count">2 IMAGES</span>
+      </div>
+
+      <div class="portfolio-slider"
+           data-folder="../images%20/projects%20/visual%20/visual05_youhee_contents/24HS/03_24HS_AD_02/"
+           data-files="1.jpg,2.jpg"
+           data-columns="2"></div>
+    </section>
+
+  </div>
+
+  <div class="season-panel" data-panel="24FW" hidden>
+    <section class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">01. Collaboration</h2>
+        <span class="section-count">14 IMAGES</span>
+      </div>
+      <div class="portfolio-slider"
+           data-folder="../images%20/projects%20/visual%20/visual05_youhee_contents/24FW/01_24FW_YOUHEEXTONYM_COLLABORATION/"
+           data-files="feed1.jpg,feed2.jpg,feed3.jpg,feed4.jpg,feed5.jpg,feed6.jpg,feed7.jpg,feed8.jpg,feed9.jpg,feed10.jpg,feed11.jpg,feed12.jpg,feed13.jpg,feed14.jpg"
+           data-columns="3"></div>
+    </section>
+
+    <section class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">02. Social — 01</h2>
+        <span class="section-count">11 IMAGES</span>
+      </div>
+      <div class="portfolio-slider"
+           data-folder="../images%20/projects%20/visual%20/visual05_youhee_contents/24FW/02_24FW_SOCIAL_01/"
+           data-files="feed1.jpg,feed2.jpg,feed3.jpg,feed4.jpg,feed5.jpg,feed6.jpg,feed7.jpg,feed8.jpg,feed9.jpg,feed10.jpg,feed11.jpg"
+           data-columns="3"></div>
+    </section>
+
+    <section class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">03. Social — 02</h2>
+        <span class="section-count">06 IMAGES</span>
+      </div>
+      <div class="portfolio-slider"
+           data-folder="../images%20/projects%20/visual%20/visual05_youhee_contents/24FW/02_24FW_SOCIAL_02/"
+           data-files="feed1.jpg,feed2.jpg,feed3.jpg,feed4.jpg,feed5.jpg,feed6.jpg"
+           data-columns="3"></div>
+    </section>
+
+    <section class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">04. Social — Motion</h2>
+        <span class="section-count">01 VIDEO</span>
+      </div>
+      <video class="standalone-video" autoplay muted loop playsinline controls preload="metadata">
+        <source src="../images%20/projects%20/visual%20/visual05_youhee_contents/24FW/02_24FW_SOCIAL_03.mp4" type="video/mp4">
+      </video>
+    </section>
+
+    <section class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">05. Social — 04</h2>
+        <span class="section-count">02 IMAGES</span>
+      </div>
+      <div class="portfolio-slider"
+           data-folder="../images%20/projects%20/visual%20/visual05_youhee_contents/24FW/02_24FW_SOCIAL_04/"
+           data-files="1.jpg,2.jpg"
+           data-columns="2"></div>
+    </section>
+
+    <section class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">06. Social — 05</h2>
+        <span class="section-count">03 IMAGES</span>
+      </div>
+      <div class="portfolio-slider"
+           data-folder="../images%20/projects%20/visual%20/visual05_youhee_contents/24FW/02_24FW_SOCIAL_05/"
+           data-files="1.jpg,2.jpg,3.jpg"
+           data-columns="3"></div>
+    </section>
+
+    <section class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">07. Social — Motion</h2>
+        <span class="section-count">01 VIDEO</span>
+      </div>
+     <video class="standalone-video"
+  src="https://ohvagency.github.io/ohv.agency/images%20/projects%20/visual%20/visual05_youhee_contents/24FW/02_24FW_SOCIAL_06.mp4?v=2"
+  autoplay muted loop playsinline controls
+  preload="auto">
+</video>
+    </section>
+
+    <section class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">08. Social — Motion</h2>
+        <span class="section-count">01 VIDEO</span>
+      </div>
+     <video class="standalone-video"
+  src="https://ohvagency.github.io/ohv.agency/images%20/projects%20/visual%20/visual05_youhee_contents/24FW/02_24FW_SOCIAL_07.mp4?v=2"
+  autoplay muted loop playsinline controls
+  preload="auto">
+</video>
+    </section>
+
+    <section class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">09. Social — 08</h2>
+        <span class="section-count">05 IMAGES</span>
+      </div>
+      <div class="portfolio-slider"
+           data-folder="../images%20/projects%20/visual%20/visual05_youhee_contents/24FW/02_24FW_SOCIAL_08/"
+           data-files="feed1.jpg,feed2.jpg,feed3.jpg,feed4.jpg,feed5.jpg"
+           data-columns="3"></div>
+    </section>
+
+    <section class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">10. Social — 09</h2>
+        <span class="section-count">10 IMAGES</span>
+      </div>
+      <div class="portfolio-slider"
+           data-folder="../images%20/projects%20/visual%20/visual05_youhee_contents/24FW/02_24FW_SOCIAL_09/"
+           data-files="feed1.jpg,feed2.jpg,feed3.jpg,feed4.jpg,feed5.jpg,feed6.jpg,feed7.jpg,feed8.jpg,feed9.jpg,feed10.jpg"
+           data-columns="3"></div>
+    </section>
+
+    <section class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">11. Social — 10</h2>
+        <span class="section-count">01 IMAGE</span>
+      </div>
+      <img class="standalone-video" src="../images%20/projects%20/visual%20/visual05_youhee_contents/24FW/02_24FW_SOCIAL_10.jpg" alt="YOUHEE 24FW Social 10" loading="lazy">
+    </section>
+
+    <section class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">12. Social — 11</h2>
+        <span class="section-count">02 IMAGES</span>
+      </div>
+      <div class="portfolio-slider"
+           data-folder="../images%20/projects%20/visual%20/visual05_youhee_contents/24FW/02_24FW_SOCIAL_11/"
+           data-files="1.jpg,2.jpg"
+           data-columns="2"></div>
+    </section>
+
+    <section class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">13. Social — 12</h2>
+        <span class="section-count">04 IMAGES</span>
+      </div>
+      <div class="portfolio-slider"
+           data-folder="../images%20/projects%20/visual%20/visual05_youhee_contents/contents_add_more/"
+           data-files="24fw feed1_1.jpg,24fw feed1_2.jpg,24fw feed1_3.jpg,24fw feed1_4.jpg"
+           data-columns="2"></div>
+    </section>
+
+       <section class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">14. Social — 13</h2>
+        <span class="section-count">04 IMAGES</span>
+      </div>
+      <div class="portfolio-slider"
+           data-folder="../images%20/projects%20/visual%20/visual05_youhee_contents/contents_add_more/"
+           data-files="24fw feed3_1.jpg,24fw feed3_2.jpg,24fw feed3_3.jpg,24fw feed3_4.jpg"
+           data-columns="2"></div>
+    </section> 
+
+       <section class="content-section">
+      <div class="section-header">
+        <h2 class="section-title">15. Social — 14</h2>
+        <span class="section-count">06 IMAGES</span>
+      </div>
+      <div class="portfolio-slider"
+           data-folder="../images%20/projects%20/visual%20/visual05_youhee_contents/contents_add_more/"
+           data-files="24fw feed2_1.jpg,24fw feed2_2.jpg,24fw feed2_3.jpg,24fw feed2_4.jpg,24fw feed2_5.jpg,24fw feed2_6.jpg"
+           data-columns="3"></div>
+    </section> 
+    
+  </div>
+</main>
+
+<script>
+  /* 시즌 전환 */
+  const seasonButtons = document.querySelectorAll('.season-button');
+  const seasonPanels = document.querySelectorAll('.season-panel');
+
+  seasonButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const selected = button.dataset.season;
+
+      seasonButtons.forEach(item => {
+        item.classList.toggle('active', item === button);
+      });
+
+      seasonPanels.forEach(panel => {
+        panel.hidden = panel.dataset.panel !== selected;
+      });
+    });
+  });
+
+  /* 독립 슬라이드 */
+  document.querySelectorAll('.portfolio-slider').forEach(slider => {
+    const folder = slider.dataset.folder;
+    const files = slider.dataset.files.split(',').map(s => s.trim());
+    const desktopColumns = Number(slider.dataset.columns);
+
+    slider.innerHTML = `
+      <div class="slider-window">
+        <div class="slider-track"></div>
+      </div>
+      <div class="slider-controls">
+        <button class="slider-arrow prev" type="button" aria-label="Previous slide">←</button>
+        <span class="slider-page"></span>
+        <button class="slider-arrow next" type="button" aria-label="Next slide">→</button>
+      </div>
+    `;
+
+    const track = slider.querySelector('.slider-track');
+    const prev = slider.querySelector('.prev');
+    const next = slider.querySelector('.next');
+    const page = slider.querySelector('.slider-page');
+
+    let current = 0;
+    let perPage = 0;
+
+    function buildSlides() {
+      const newPerPage = window.innerWidth <= 650 ? 1 : desktopColumns;
+      if (newPerPage === perPage) return;
+
+      const firstImageIndex = current * (perPage || newPerPage);
+      perPage = newPerPage;
+      current = Math.floor(firstImageIndex / perPage);
+      track.innerHTML = '';
+
+      for (let start = 0; start < files.length; start += perPage) {
+        const slide = document.createElement('div');
+        slide.className = 'slide cols-' + perPage;
+
+        files.slice(start, start + perPage).forEach((filename, index) => {
+          const img = document.createElement('img');
+          img.src = folder + encodeURIComponent(filename);
+          img.alt = 'YOUHEE Seasonal Content ' + (start + index + 1);
+          img.loading = 'lazy';
+          slide.appendChild(img);
+        });
+
+        track.appendChild(slide);
+      }
+
+      update();
+    }
+
+    function update() {
+      const total = track.children.length;
+      current = Math.max(0, Math.min(current, total - 1));
+
+      track.style.transform = `translateX(-${current * 100}%)`;
+
+      page.textContent =
+        String(current + 1).padStart(2, '0') +
+        ' / ' +
+        String(total).padStart(2, '0');
+
+      prev.disabled = current === 0;
+      next.disabled = current === total - 1;
+    }
+
+    prev.addEventListener('click', () => {
+      current--;
+      update();
+    });
+
+    next.addEventListener('click', () => {
+      current++;
+      update();
+    });
+
+    window.addEventListener('resize', buildSlides);
+    buildSlides();
+  });
+</script>
+
+</body>
+</html>
