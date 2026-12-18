@@ -152,6 +152,13 @@ const projects = [
     link: "projects/youhee-winter-contents.html"
   },
 
+  {
+    id: "youhee-shooting-contents",
+    category: "Contents",
+    title: "YOUHEE — Behind the Scenes Contents",
+    link: "projects/youhee-behind-contents.html"
+  },
+
   /* GRAPHIC DESIGN — GIO */
 
 
