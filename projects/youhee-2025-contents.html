@@ -300,7 +300,7 @@
 
     <div class="portfolio-slider"
            data-folder="../images%20/projects%20/visual%20/visual05_youhee_contents/contents_add_more/"
-           data-files="25w feed1_1.jpg,25w feed1_2.jpg.jpg,25w feed1_3.jpg,25w feed1_4.jpg,25w feed1_5.jpg,25w feed1_6.jpg,25w feed1_7.jpg,25w feed1_8.jpg"
+           data-files="25w feed1_1.jpg,25w feed1_2.jpg,25w feed1_3.jpg,25w feed1_4.jpg,25w feed1_5.jpg,25w feed1_6.jpg,25w feed1_7.jpg,25w feed1_8.jpg"
            data-columns="2"></div>
   </section>
 
@@ -382,8 +382,16 @@
 
 <script>
 
-  const folder =
+document.querySelectorAll('.portfolio-slider').forEach(slider => {
+
+  const folder = slider.dataset.folder ||
     '../images%20/projects%20/visual%20/visual05_youhee_contents/2025/';
+
+  const files = slider.dataset.files
+    .split(',')
+    .map(s => s.trim());
+
+  const desktopColumns = Number(slider.dataset.columns);
 
   document.querySelectorAll('.portfolio-slider').forEach(slider => {
 
