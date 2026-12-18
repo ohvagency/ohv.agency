@@ -377,32 +377,52 @@ color: #000000;
     let current = 0;
     let perPage = 0;
 
-    function buildSlides() {
-      const newPerPage = window.innerWidth <= 650 ? 1 : desktopColumns;
-      if (newPerPage === perPage) return;
 
-      const firstImageIndex = current * (perPage || newPerPage);
-      perPage = newPerPage;
-      current = Math.floor(firstImageIndex / perPage);
-      track.innerHTML = '';
+function buildSlides() {
+  const newPerPage = window.innerWidth <= 650 ? 1 : desktopColumns;
+  if (newPerPage === perPage) return;
 
-      for (let start = 0; start < files.length; start += perPage) {
-        const slide = document.createElement('div');
-        slide.className = 'slide cols-' + perPage;
+  const firstImageIndex = current * (perPage || newPerPage);
+  perPage = newPerPage;
+  current = Math.floor(firstImageIndex / perPage);
+  track.innerHTML = '';
 
-        files.slice(start, start + perPage).forEach((filename, index) => {
-          const img = document.createElement('img');
-          img.src = folder + encodeURIComponent(filename);
-          img.alt = 'YOUHEE Seasonal Content ' + (start + index + 1);
-          img.loading = 'lazy';
-          slide.appendChild(img);
-        });
+  for (let start = 0; start < files.length; start += perPage) {
+    const slide = document.createElement('div');
+    slide.className = 'slide cols-' + perPage;
 
-        track.appendChild(slide);
+    files.slice(start, start + perPage).forEach((filename, index) => {
+      const isVideo = /\.(mp4|mov|webm)$/i.test(filename);
+      const fileUrl = folder + encodeURIComponent(filename);
+
+      if (isVideo) {
+        const video = document.createElement('video');
+
+        video.src = fileUrl;
+        video.autoplay = true;
+        video.muted = true;
+        video.loop = true;
+        video.playsInline = true;
+        video.controls = true;
+        video.preload = 'metadata';
+
+        slide.appendChild(video);
+      } else {
+        const img = document.createElement('img');
+
+        img.src = fileUrl;
+        img.alt = 'YOUHEE Seasonal Content ' + (start + index + 1);
+        img.loading = 'lazy';
+
+        slide.appendChild(img);
       }
+    });
 
-      update();
-    }
+    track.appendChild(slide);
+  }
+
+  update();
+}
 
     function update() {
       const total = track.children.length;
