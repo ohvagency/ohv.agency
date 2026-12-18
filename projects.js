@@ -20,31 +20,6 @@
 
 const projects = [
 
-  /* LOOKBOOK RETOUCHING — GIO */
-
-  {
-    id: "youhee-lookbook-retouching",
-    category: "Lookbook Retouching",
-    title: "YOUHEE — Lookbook Retouching",
-    link: "projects/youhee-lookbook-retouching.html"
-  },
-
-  /* POP-UP DESIGN — GIO */
-
-  {
-    id: "youhee-popup-design-01",
-    category: "Pop-up & Exhibition",
-    title: "YOUHEE — Your wishlist Pop-up Design",
-    link: "projects/youhee-yourwishlist-popup.html"
-  },
-
-  {
-    id: "youhee-popup-design-02",
-    category: "Pop-up & Exhibition",
-    title: "YOUHEE — Basic Line Pop-up Design",
-    link: "projects/youhee-basicline-popup.html"
-  },
-
   /* MARKETING — SUNNY */
 
   {
@@ -171,6 +146,13 @@ const projects = [
   },
 
   /* GRAPHIC DESIGN — GIO */
+  {
+    id: "khakii-stills",
+    category: "Graphic Design",
+    title: "Khakii — Stills Album Artwork",
+    link: "projects/khakii-stills.html"
+  },
+
 
   {
     id: "youhee-06",
@@ -212,6 +194,30 @@ const projects = [
     category: "Graphic Design",
     title: "YOUHEE — 26SS Seasonal Graphics",
     link: "projects/youhee-26ss-graphics.html"
+  },
+    /* LOOKBOOK RETOUCHING — GIO */
+
+  {
+    id: "youhee-lookbook-retouching",
+    category: "Lookbook Retouching",
+    title: "YOUHEE — Lookbook Retouching",
+    link: "projects/youhee-lookbook-retouching.html"
+  },
+
+  /* POP-UP DESIGN — GIO */
+
+  {
+    id: "youhee-popup-design-01",
+    category: "Pop-up & Exhibition",
+    title: "YOUHEE — Your wishlist Pop-up Design",
+    link: "projects/youhee-yourwishlist-popup.html"
+  },
+
+  {
+    id: "youhee-popup-design-02",
+    category: "Pop-up & Exhibition",
+    title: "YOUHEE — Basic Line Pop-up Design",
+    link: "projects/youhee-basicline-popup.html"
   }
 
 ];
