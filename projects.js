@@ -108,6 +108,20 @@ const projects = [
     link: "projects/ttudement-26ss.html"
   },
 
+    {
+    id: "colde_christmas_graphic",
+    category: "Graphic Design",
+    title: "Colde — ICEBREAK CLUB",
+    link: "projects/colde_christmas_graphic.html"
+  },
+
+  {
+    id: "khakii-stills",
+    category: "Graphic Design",
+    title: "Khakii — Stills Album Artwork",
+    link: "projects/khakii-stills.html"
+  },
+
   {
     id: "molip-03",
     category: "Graphic Design",
@@ -122,21 +136,7 @@ const projects = [
     link: "projects/riize-sunrise-bite.html"
   },
 
-   {
-  id: "colde_christmas_graphic",
-  title: "Colde — ICEBREAK CLUB",
-  category: "graphic",
-  year: "2026",
-  thumbnail: "images%20/projects%20/graphic%20/colde_christmas_graphic/1.jpg",
-  link: "projects/colde_christmas_graphic.html"
-},
 
-  {
-    id: "khakii-stills",
-    category: "Graphic Design",
-    title: "Khakii — Stills Album Artwork",
-    link: "projects/khakii-stills.html"
-  },
 
   /* CONTENTS — GIO */
 
