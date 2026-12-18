@@ -221,6 +221,7 @@
     </div>
 
     <div class="portfolio-slider"
+         data-folder="../images%20/projects%20/visual%20/visual05_youhee_contents/2025/"
          data-files="aa_1.jpg,aa_2.jpg,aa_3.jpg"
          data-columns="3"></div>
   </section>
@@ -249,6 +250,7 @@
     </div>
 
     <div class="portfolio-slider"
+         data-folder="../images%20/projects%20/visual%20/visual05_youhee_contents/2025/"
          data-files="c_1.mov,c_2.jpg"
          data-columns="2"></div>
   </section>
@@ -262,6 +264,7 @@
     </div>
 
     <div class="portfolio-slider"
+         data-folder="../images%20/projects%20/visual%20/visual05_youhee_contents/2025/"
          data-files="d_1.jpg,d_2.jpg,d_3.jpg,d_4.jpg"
          data-columns="3"></div>
   </section>
@@ -275,6 +278,7 @@
     </div>
 
     <div class="portfolio-slider"
+         data-folder="../images%20/projects%20/visual%20/visual05_youhee_contents/2025/"
          data-files="e_1.jpg,e_2.jpg,e_3.jpg,e_4.jpg,e_5.jpg,e_6.png"
          data-columns="3"></div>
   </section>
@@ -288,6 +292,7 @@
     </div>
 
     <div class="portfolio-slider"
+         data-folder="../images%20/projects%20/visual%20/visual05_youhee_contents/2025/"
          data-files="f_1.jpg,f_2.jpg,f_3.jpg,f_4.jpg,f_5.jpg,f_6.jpg,f_7.jpg"
          data-columns="3"></div>
   </section>
@@ -381,33 +386,20 @@
 </main>
 
 <script>
-
-document.querySelectorAll('.portfolio-slider').forEach(slider => {
-
-  const folder = slider.dataset.folder ||
-    '../images%20/projects%20/visual%20/visual05_youhee_contents/2025/';
-
-  const files = slider.dataset.files
-    .split(',')
-    .map(s => s.trim());
-
-  const desktopColumns = Number(slider.dataset.columns);
+  // 각 슬라이더에서 data-folder와 data-files를 독립적으로 읽습니다.
+  document.querySelectorAll('.portfolio-slider').forEach(slider => {
+    const folder = slider.dataset.folder;
+    const files = slider.dataset.files.split(',').map(name => name.trim()).filter(Boolean);
+    const desktopColumns = Math.max(1, Number(slider.dataset.columns) || 1);
 
     slider.innerHTML = `
       <div class="slider-window">
         <div class="slider-track"></div>
       </div>
-
       <div class="slider-controls">
-        <button class="slider-arrow prev"
-                type="button"
-                aria-label="Previous slide">←</button>
-
+        <button class="slider-arrow prev" type="button" aria-label="Previous slide">←</button>
         <span class="slider-page"></span>
-
-        <button class="slider-arrow next"
-                type="button"
-                aria-label="Next slide">→</button>
+        <button class="slider-arrow next" type="button" aria-label="Next slide">→</button>
       </div>
     `;
 
@@ -415,119 +407,78 @@ document.querySelectorAll('.portfolio-slider').forEach(slider => {
     const prev = slider.querySelector('.prev');
     const next = slider.querySelector('.next');
     const page = slider.querySelector('.slider-page');
-
     let current = 0;
     let perPage = 0;
 
-    function buildSlides() {
-
-      const newPerPage =
-        window.innerWidth <= 650 ? 1 : desktopColumns;
-
-      if (newPerPage === perPage) return;
-
-      const firstImageIndex =
-        current * (perPage || newPerPage);
-
-      perPage = newPerPage;
-      current = Math.floor(firstImageIndex / perPage);
-
-      track.innerHTML = '';
-
-      for (let start = 0; start < files.length; start += perPage) {
-
-        const slide = document.createElement('div');
-
-        slide.className = 'slide cols-' + perPage;
-
-        files.slice(start, start + perPage).forEach((filename, index) => {
-
-          const isVideo = /\.(mov|mp4|webm)$/i.test(filename);
-
-          if (isVideo) {
-
-            const video = document.createElement('video');
-
-            video.src = folder + encodeURIComponent(filename);
-            video.muted = true;
-            video.loop = true;
-            video.playsInline = true;
-            video.controls = true;
-            video.preload = 'metadata';
-
-            slide.appendChild(video);
-
-          } else {
-
-            const img = document.createElement('img');
-
-            img.src = folder + encodeURIComponent(filename);
-            img.alt = 'YOUHEE 2025 Content ' + (start + index + 1);
-            img.loading = 'lazy';
-
-            slide.appendChild(img);
-
-          }
-
-        });
-
-        track.appendChild(slide);
-
-      }
-
-      update();
-
-    }
-
     function update() {
-
       const total = track.children.length;
-
+      if (!total) return;
       current = Math.max(0, Math.min(current, total - 1));
-
-      track.style.transform =
-        `translateX(-${current * 100}%)`;
-
+      track.style.transform = `translateX(-${current * 100}%)`;
       page.textContent =
-        String(current + 1).padStart(2, '0') +
-        ' / ' +
+        String(current + 1).padStart(2, '0') + ' / ' +
         String(total).padStart(2, '0');
-
       prev.disabled = current === 0;
       next.disabled = current === total - 1;
 
       Array.from(track.children).forEach((slide, index) => {
-
         slide.querySelectorAll('video').forEach(video => {
-
           if (index === current) {
             video.play().catch(() => {});
           } else {
             video.pause();
           }
-
         });
-
       });
+    }
 
+    function buildSlides() {
+      const newPerPage = window.innerWidth <= 650 ? 1 : desktopColumns;
+      if (newPerPage === perPage) return;
+      const firstFileIndex = current * (perPage || newPerPage);
+      perPage = newPerPage;
+      current = Math.floor(firstFileIndex / perPage);
+      track.innerHTML = '';
+
+      for (let start = 0; start < files.length; start += perPage) {
+        const slide = document.createElement('div');
+        slide.className = 'slide cols-' + perPage;
+        files.slice(start, start + perPage).forEach((filename, index) => {
+          const url = folder + encodeURIComponent(filename);
+          const isVideo = /\.(mov|mp4|webm)$/i.test(filename);
+          if (isVideo) {
+            const video = document.createElement('video');
+            video.src = url;
+            video.muted = true;
+            video.loop = true;
+            video.playsInline = true;
+            video.controls = true;
+            video.preload = 'metadata';
+            slide.appendChild(video);
+          } else {
+            const img = document.createElement('img');
+            img.src = url;
+            img.alt = 'YOUHEE 2025 Content ' + (start + index + 1);
+            img.loading = 'lazy';
+            slide.appendChild(img);
+          }
+        });
+        track.appendChild(slide);
+      }
+      update();
     }
 
     prev.addEventListener('click', () => {
       current--;
       update();
     });
-
     next.addEventListener('click', () => {
       current++;
       update();
     });
-
     window.addEventListener('resize', buildSlides);
-
     buildSlides();
-
   });
-
 </script>
 
 </body>
