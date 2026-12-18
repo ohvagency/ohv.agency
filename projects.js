@@ -122,6 +122,13 @@ const projects = [
     link: "projects/riize-sunrise-bite.html"
   },
 
+  {
+    id: "khakii-stills",
+    category: "Graphic Design",
+    title: "Khakii — Stills Album Artwork",
+    link: "projects/khakii-stills.html"
+  },
+
   /* CONTENTS — GIO */
 
   {
@@ -146,12 +153,6 @@ const projects = [
   },
 
   /* GRAPHIC DESIGN — GIO */
-  {
-    id: "khakii-stills",
-    category: "Graphic Design",
-    title: "Khakii — Stills Album Artwork",
-    link: "projects/khakii-stills.html"
-  },
 
 
   {
