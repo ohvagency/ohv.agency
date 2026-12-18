@@ -1,0 +1,258 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <link rel="icon" type="image/png" href="../favicon.png">
+
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+
+  <title>Khakii — Stills — OHV AGENCY</title>
+
+  <style>
+
+    /* 01. 기본 디자인 */
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      background: #FFFFFF;
+      color: #000000;
+      font-family: 'Pretendard', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      color-scheme: light;
+    }
+
+
+    /* 02. 프로젝트 상세 영역 */
+
+    main {
+      width: 100%;
+      max-width: none;
+      min-height: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+
+    /* 03. 프로젝트 제목 */
+
+    .project-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: 8px;
+      row-gap: 4px;
+      margin: 0 0 20px;
+      color: #000000;
+      line-height: 1.4;
+      word-break: keep-all;
+    }
+
+    .project-heading-category {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.065em;
+    }
+
+    .project-heading-title {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.035em;
+    }
+
+
+    /* 04. 프로젝트 소개 */
+
+    .description {
+      max-width: 760px;
+      margin: 0 0 65px;
+      font-size: 13px;
+      font-weight: 400;
+      letter-spacing: normal;
+      line-height: 1.8;
+      color: #000000;
+      white-space: pre-line;
+      word-break: keep-all;
+    }
+
+
+    /* 05. 프로젝트 콘텐츠 */
+
+    .gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      width: 100%;
+    }
+
+
+    /* 06. 이미지 배치 */
+
+    .image-row {
+      display: grid;
+      gap: 15px;
+      align-items: start;
+    }
+
+    .image-row.one {
+      grid-template-columns: 1fr;
+    }
+
+    .image-row.two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .image-row.three {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .image-row img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+
+    /* 07. 이미지 캡션 */
+
+    figure {
+      margin: 0;
+    }
+
+    figcaption {
+      margin: 8px 0 12px;
+      font-size: 11px;
+      font-weight: 400;
+      line-height: 1.5;
+      color: #939393;
+    }
+
+
+    /* 08. 모바일 설정 */
+
+    @media (max-width: 650px) {
+
+      .project-heading {
+        column-gap: 6px;
+        margin-bottom: 16px;
+      }
+
+      .project-heading-category {
+        font-size: 12px;
+      }
+
+      .project-heading-title {
+        font-size: 17px;
+      }
+
+      .description {
+        font-size: 12px;
+        line-height: 1.8;
+        margin-bottom: 45px;
+      }
+
+      .gallery {
+        gap: 6px;
+      }
+
+      .image-row {
+        gap: 8px;
+      }
+
+      figcaption {
+        font-size: 10px;
+      }
+
+    }
+
+  </style>
+</head>
+
+
+<body>
+
+  <main>
+
+    <!-- 프로젝트 제목 -->
+
+    <h1 class="project-heading">
+
+      <span class="project-heading-category">
+        ALBUM DESIGN
+      </span>
+
+      <span class="project-heading-title">
+        Khakii — Stills
+      </span>
+
+    </h1>
+
+
+    <!-- 프로젝트 소개 -->
+
+    <p class="description">Cover artwork and graphic design for Khakii’s digital single, Stills.
+
+Khakii의 디지털 싱글 Stills의 앨범 커버 및 그래픽 디자인을 진행했습니다.</p>
+
+
+    <!-- 프로젝트 이미지 -->
+
+    <div class="gallery">
+
+      <div class="image-row one">
+        <figure>
+          <img
+            src="../images/projects/visual/visual09_khakii_stills/1.jpg"
+            alt="Fan-made Stills chocolate"
+            loading="lazy">
+          <figcaption>
+            Fan-made chocolate inspired by the album artwork.
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="image-row one">
+        <img
+          src="../images/projects/visual/visual09_khakii_stills/2.jpg"
+          alt="Stills album artwork 02"
+          loading="lazy">
+      </div>
+
+      <div class="image-row one">
+        <img
+          src="../images/projects/visual/visual09_khakii_stills/3.jpg"
+          alt="Stills album artwork 03"
+          loading="lazy">
+      </div>
+
+      <div class="image-row one">
+        <img
+          src="../images/projects/visual/visual09_khakii_stills/4.jpg"
+          alt="Stills album artwork 04"
+          loading="lazy">
+      </div>
+
+      <div class="image-row one">
+        <img
+          src="../images/projects/visual/visual09_khakii_stills/5.jpg"
+          alt="Stills album artwork 05"
+          loading="lazy">
+      </div>
+
+    </div>
+
+  </main>
+
+</body>
+</html>
