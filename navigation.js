@@ -27,8 +27,8 @@ document.addEventListener('DOMContentLoaded', async function () {
        찾을 수 있도록 절대 경로를 사용합니다.
     ===================================== */
 
-    const basePath = '/ohv.agency/';
-
+    const basePath = '/';
+     
     const response = await fetch(basePath + 'navigation.html');
 
     if (!response.ok) {
